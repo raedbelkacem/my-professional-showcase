@@ -7,10 +7,12 @@ import {
   Phone,
   MapPin,
   ArrowUpRight,
+  Bot,
   Brain,
-  Code2,
-  Cpu,
+  Cloud,
   Database,
+  Download,
+  Eye,
   Sparkles,
   GraduationCap,
   Briefcase,
@@ -22,87 +24,175 @@ export const Route = createFileRoute("/")({
 
 const projects = [
   {
-    title: "Music Architect AI",
-    tag: "Cloud-Native · Multimodal",
+    title: "Music Architect AI — Agentic Generative Music Platform",
+    tag: "Agentic AI · Cloud · GenAI",
     description:
-      "AI platform for automated music and visual generation. RAG pipeline with ChromaDB, GPU inference on SageMaker, and orchestration with AWS Step Functions.",
-    stack: ["FastAPI", "Next.js", "AWS", "SageMaker", "Qwen 2.5", "SDXL Turbo"],
+      "Multi-step AI workflow orchestrated by AWS Step Functions (prompt planning, retrieval, music generation, cover art, finalization), each step a Lambda with retries and error handling. Fine-tuned Qwen 2.5 7B with LoRA (Unsloth) to plan song structure, published on Hugging Face with an automatic fallback path. A RAG step (ChromaDB) grounds generation in music theory and cultural metadata, behind a Next.js app with credits and sign-in.",
+    stack: [
+      "AWS Step Functions",
+      "Lambda",
+      "SageMaker",
+      "S3",
+      "Qwen 2.5 + LoRA",
+      "ACE-Step 1.5",
+      "SDXL Turbo",
+      "ChromaDB",
+      "FastAPI",
+      "Next.js",
+      "Docker",
+    ],
   },
   {
-    title: "Autonomous Car — Object Detection",
-    tag: "Computer Vision",
+    title: "AI Debugging Agent",
+    tag: "Agentic AI · In progress",
     description:
-      "Deep learning system that detects speed signs and tracks road lanes in real time for an autonomous vehicle prototype.",
-    stack: ["Python", "OpenCV", "TensorFlow", "Deep Learning"],
+      "LangGraph agent (ReAct loop) that takes a bug report, plans an investigation, reads logs and code, and proposes a root cause with evidence. Tool calling through MCP (log search, Git history, issue tracker) with a command allowlist and human approval before risky actions, plus an evaluation set (retrieval metrics, LLM-as-judge) and guardrails against prompt injection.",
+    stack: ["Python", "LangGraph", "Ollama", "MCP", "FastAPI", "ChromaDB", "pytest"],
   },
   {
-    title: "Facial Recognition Access Control",
-    tag: "Security · CV",
+    title: "Computer Vision Systems",
+    tag: "Computer Vision · Security",
     description:
-      "Automated door access system that verifies a user's face against a database to grant or deny entry.",
-    stack: ["Python", "OpenCV", "Face Recognition"],
+      "Face recognition access control that matches a face against a database to open an automated door, and intrusion detection in a user-defined video zone (MOG2 background subtraction, contour detection) with live alerts.",
+    stack: ["Python", "OpenCV", "Tkinter"],
   },
   {
-    title: "Spam Email Detection Web App",
-    tag: "ML · Full-stack",
+    title: "Spam Detection Web Application",
+    tag: "ML · NLP",
     description:
-      "Trained a machine-learning classifier and shipped it behind an interactive Flask web interface for real-time email testing.",
-    stack: ["Python", "Flask", "ML", "JavaScript"],
+      "Trained and evaluated a text classification model and served it in a web app that analyses emails in real time.",
+    stack: ["Python", "scikit-learn", "Flask"],
   },
   {
-    title: "Library E-commerce Platform",
-    tag: "Full-stack",
+    title: "Bank Marketing Campaign Analysis",
+    tag: "Big Data",
     description:
-      "Full-stack web application with an Angular frontend, Flask REST API and SQL database to manage products, orders and users.",
-    stack: ["Angular", "Flask", "REST API", "SQL"],
+      "Analysed a bank's marketing campaign data on a Spark + HDFS cluster running in Docker to find what drives customer subscription.",
+    stack: ["Apache Spark", "HDFS", "Docker"],
   },
 ];
 
 const skills = [
-  { icon: Code2, title: "Programming", items: ["Python", "Java", "C++", "SQL"] },
+  {
+    icon: Bot,
+    title: "Agentic AI",
+    items: [
+      "AI agents",
+      "LangGraph",
+      "LangChain",
+      "Tool / function calling",
+      "Workflow orchestration (Step Functions, n8n)",
+      "Prompt engineering",
+      "Fallback & retry logic",
+    ],
+  },
   {
     icon: Brain,
-    title: "Artificial Intelligence",
-    items: ["Machine Learning", "Deep Learning", "Computer Vision", "Data Analysis"],
+    title: "LLMs & RAG",
+    items: [
+      "Local LLMs (Ollama, Llama, Qwen)",
+      "LoRA fine-tuning (Unsloth, Hugging Face)",
+      "RAG & embeddings",
+      "Vector search (ChromaDB)",
+      "LLM APIs",
+    ],
   },
   {
-    icon: Cpu,
-    title: "Web Development",
-    items: ["Angular", "Flask", "Spring Boot", "REST APIs", "HTML/CSS/JS", "PHP"],
+    icon: Sparkles,
+    title: "Generative AI",
+    items: ["Qwen 2.5", "ACE-Step 1.5", "SDXL Turbo", "Stable Diffusion", "GANs", "VAEs"],
   },
-  { icon: Database, title: "Tools & Methods", items: ["Docker", "AWS", "Git", "Agile", "Cloud"] },
+  {
+    icon: Eye,
+    title: "Machine Learning & Vision",
+    items: [
+      "scikit-learn",
+      "TensorFlow",
+      "NLP & text classification",
+      "OpenCV",
+      "Segmentation (U-Net, DeepLabV3+)",
+      "CNNs",
+    ],
+  },
+  {
+    icon: Cloud,
+    title: "Cloud, Backend & DevOps",
+    items: [
+      "Python",
+      "FastAPI",
+      "REST APIs & WebSocket",
+      "Spring Boot",
+      "Docker",
+      "AWS (Lambda, Step Functions, SageMaker, S3, Boto3)",
+      "Git, GitLab, Jira",
+    ],
+  },
+  {
+    icon: Database,
+    title: "Frontend & Data",
+    items: [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Angular",
+      "PostgreSQL, MySQL",
+      "Spark, HDFS",
+      "Power BI, Grafana",
+    ],
+  },
+];
+
+const learning = [
+  "MCP",
+  "LLM evaluation (RAGAS)",
+  "Guardrails",
+  "Multi-agent orchestration (LangGraph supervisor)",
+  "Redis",
+  "Elasticsearch",
 ];
 
 const timeline = [
   {
+    kind: "experience",
+    date: "08/2026 — 09/2026",
+    title: "Machine Learning Intern",
+    org: "TELNET Group · Tunis",
+    details:
+      "Device-free presence detection from Wi-Fi RSSI on ESP32-C6: auto-calibration, feature extraction and a Random Forest classifier with vote smoothing, with real-time telemetry streamed to Grafana Cloud.",
+  },
+  {
+    kind: "experience",
+    date: "07/2026",
+    title: "AI & Full-Stack Engineering Intern",
+    org: "Leoni Group · Sousse",
+    details:
+      "On-premise AI assistant for incident diagnosis (RAG, Ollama, FastAPI) that reads live server monitoring data and proposes fixes, plus a server room monitoring platform (Angular 18, WebSocket/STOMP, Spring Boot, JWT).",
+  },
+  {
     kind: "education",
-    date: "Ongoing",
-    title: "Engineering Degree in Computer Science — 4th year",
+    date: "2024 — 2027",
+    title: "Engineering Degree in Computer Science, AI specialisation (5th year)",
     org: "EPI International Multidisciplinary School",
   },
   {
-    kind: "experience",
-    date: "Jun — Aug 2023",
-    title: "Industrial Maintenance Intern",
-    org: "2Ideal Break Ben Hassen, Monastir",
-  },
-  {
-    kind: "experience",
-    date: "Feb — May 2023",
-    title: "AI Intern — Autonomous Car Object Detection",
-    org: "Techno-Soft Solution",
-  },
-  {
     kind: "education",
-    date: "Prior",
-    title: "Master's Studies in Embedded Electronic Systems",
-    org: "ISSAT Mahdia",
-  },
-  {
-    kind: "education",
-    date: "Prior",
-    title: "Bachelor's in Industrial Computing & Automation",
+    date: "2023 — 2024",
+    title: "Research Master's (1st year), Embedded Electronic Systems",
     org: "ISSAT Sousse",
+  },
+  {
+    kind: "experience",
+    date: "02/2023 — 05/2023",
+    title: "Computer Vision Intern",
+    org: "Techno-Soft Solution · Monastir",
+    details:
+      "Speed-limit sign detection and lane tracking for an autonomous car prototype (Python, OpenCV, TensorFlow).",
+  },
+  {
+    kind: "education",
+    date: "2022 — 2023",
+    title: "Bachelor's Degree in Industrial Computing and Automation",
+    org: "ISSAT Mahdia",
   },
 ];
 
@@ -161,9 +251,9 @@ function Index() {
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
               I'm{" "}
-              <span className="text-foreground font-medium">Raed Belkacem</span>, a computer
-              engineering student specialized in Artificial Intelligence. I design and ship
-              full-stack AI products — from computer vision to cloud-native generative platforms.
+              <span className="text-foreground font-medium">Raed Belkacem</span>, a final-year AI
+              engineering student. I build LLM applications and multi-step agentic workflows end to
+              end — from on-premise RAG assistants to orchestrated generative AI pipelines on AWS.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a
@@ -179,6 +269,13 @@ function Index() {
               >
                 <Mail className="h-4 w-4" /> Contact me
               </a>
+              <a
+                href="/raed-belkacem-cv.pdf"
+                download="Raed-Belkacem-CV.pdf"
+                className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-6 py-3 font-mono text-sm text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+              >
+                <Download className="h-4 w-4" /> Download CV
+              </a>
             </div>
             <div className="mt-10 flex gap-5 text-muted-foreground">
               <a href="https://github.com/raedbelkacem" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary" aria-label="GitHub">
@@ -187,7 +284,7 @@ function Index() {
               <a href="https://www.linkedin.com/in/belkacem-raed/" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary" aria-label="LinkedIn">
                 <Linkedin className="h-5 w-5" />
               </a>
-              <a href="mailto:raedbe2@gmail.com" className="transition-colors hover:text-primary" aria-label="Email">
+              <a href="mailto:raedbelkacem.ia@gmail.com" className="transition-colors hover:text-primary" aria-label="Email">
                 <Mail className="h-5 w-5" />
               </a>
             </div>
@@ -215,7 +312,7 @@ function Index() {
               </div>
               <div className="absolute -top-4 -right-4 rounded-2xl border border-border bg-card px-4 py-3 font-mono text-xs shadow-[var(--shadow-card)]">
                 <div className="text-muted-foreground">focus</div>
-                <div className="text-foreground">AI · Cloud · Full-stack</div>
+                <div className="text-foreground">Agentic AI · RAG · GenAI</div>
               </div>
             </div>
           </div>
@@ -224,9 +321,9 @@ function Index() {
         {/* MARQUEE STATS */}
         <section className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
           {[
-            ["5+", "Featured projects"],
-            ["2", "Industry internships"],
-            ["4+", "IEEE & clubs"],
+            ["5", "Featured projects"],
+            ["3", "Industry internships"],
+            ["3", "Languages"],
             ["∞", "Curiosity"],
           ].map(([k, v]) => (
             <div key={v} className="bg-card px-6 py-8">
@@ -242,14 +339,14 @@ function Index() {
           <div className="mt-10 grid gap-10 md:grid-cols-3">
             <div className="md:col-span-2 space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
-                Future computer engineer passionate about emerging technologies, artificial
-                intelligence and software development. Curious, self-disciplined and a fast learner,
-                I continuously sharpen my skills through practical projects and self-learning.
+                Final-year AI engineering student who builds LLM applications and multi-step AI
+                workflows end to end: an on-premise RAG assistant for incident diagnosis at Leoni,
+                an orchestrated generative AI pipeline on AWS (Step Functions, SageMaker, Lambda),
+                and a real-time ML system at TELNET.
               </p>
               <p>
-                I've built solid foundations in programming, data analysis and problem solving. I'm
-                looking to join a dynamic team where I can ship innovative products and grow my
-                technical expertise in a stimulating professional environment.
+                I work with LangGraph, LangChain and n8n for agent workflows and tool calling, and
+                I'm currently looking for a 2027 PFE internship in agentic AI.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 font-mono text-sm">
@@ -261,11 +358,12 @@ function Index() {
               </div>
               <pre className="whitespace-pre-wrap text-xs leading-6 text-foreground/90">
 {`{
-  "role": "AI & Software Engineer",
-  "location": "Tunisia",
-  "focus": ["AI", "Cloud", "Full-stack"],
-  "learning": "generative AI systems",
-  "open_to": "internships & collab"
+  "role": "AI Engineer",
+  "location": "Tunis, Tunisia",
+  "focus": ["Agentic AI", "LLMs & RAG", "GenAI"],
+  "learning": ["MCP", "RAGAS", "multi-agent"],
+  "languages": ["Arabic", "French", "English"],
+  "open_to": "2027 PFE internship"
 }`}
               </pre>
             </div>
@@ -309,7 +407,7 @@ function Index() {
         {/* SKILLS */}
         <section id="skills" className="scroll-mt-24 py-28">
           <SectionHeader index="03" title="Skills" subtitle="Tools of the trade" />
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {skills.map(({ icon: Icon, title, items }) => (
               <div
                 key={title}
@@ -330,6 +428,21 @@ function Index() {
               </div>
             ))}
           </div>
+          <div className="mt-6 rounded-2xl border border-dashed border-primary/40 bg-primary/5 p-6">
+            <div className="font-mono text-xs uppercase tracking-widest text-primary">
+              Currently learning
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {learning.map((l) => (
+                <span
+                  key={l}
+                  className="rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground"
+                >
+                  {l}
+                </span>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* JOURNEY */}
@@ -347,6 +460,9 @@ function Index() {
                 <div>
                   <h3 className="font-semibold">{t.title}</h3>
                   <p className="text-sm text-muted-foreground">{t.org}</p>
+                  {t.details && (
+                    <p className="mt-2 text-sm text-muted-foreground/90">{t.details}</p>
+                  )}
                 </div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3 py-1 font-mono text-[11px] text-muted-foreground md:justify-self-end">
                   {t.kind === "education" ? (
@@ -365,10 +481,13 @@ function Index() {
               <Sparkles className="h-3.5 w-3.5" /> Involvement
             </div>
             <div className="mt-4 grid gap-3 text-sm text-muted-foreground md:grid-cols-2">
-              <p>· IEEE Robotics and Automation Society — projects & competitions</p>
-              <p>· IEEE Computational Intelligence Society — Media Manager & Webmaster</p>
-              <p>· Junior Chamber International — community & leadership</p>
-              <p>· Radio Club — communication & event hosting</p>
+              <p>· IEEE CIS (Computational Intelligence Society) — Webmaster & Media Manager</p>
+              <p>· IEEE RAS (Robotics and Automation Society) — Member</p>
+              <p>· JCI – Junior Chamber International — Media Manager · 2025</p>
+              <p>
+                · AI content creator — short videos explaining AI in Tunisian Arabic (Instagram,
+                TikTok, YouTube Shorts, LinkedIn)
+              </p>
             </div>
           </div>
         </section>
@@ -388,9 +507,9 @@ function Index() {
               and software engineering.
             </p>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
-              <ContactCard icon={Mail} label="Email" value="raedbe2@gmail.com" href="mailto:raedbe2@gmail.com" />
+              <ContactCard icon={Mail} label="Email" value="raedbelkacem.ia@gmail.com" href="mailto:raedbelkacem.ia@gmail.com" />
               <ContactCard icon={Phone} label="Phone" value="+216 54 423 691" href="tel:+21654423691" />
-              <ContactCard icon={MapPin} label="Based in" value="Tunisia" />
+              <ContactCard icon={MapPin} label="Based in" value="Tunis, Tunisia" />
             </div>
           </div>
         </section>
@@ -404,7 +523,7 @@ function Index() {
           <div className="flex gap-4 text-muted-foreground">
             <a href="https://github.com/raedbelkacem" target="_blank" rel="noreferrer" className="hover:text-primary" aria-label="GitHub"><Github className="h-4 w-4" /></a>
             <a href="https://www.linkedin.com/in/belkacem-raed/" target="_blank" rel="noreferrer" className="hover:text-primary" aria-label="LinkedIn"><Linkedin className="h-4 w-4" /></a>
-            <a href="mailto:raedbe2@gmail.com" className="hover:text-primary" aria-label="Email"><Mail className="h-4 w-4" /></a>
+            <a href="mailto:raedbelkacem.ia@gmail.com" className="hover:text-primary" aria-label="Email"><Mail className="h-4 w-4" /></a>
           </div>
         </div>
       </footer>
